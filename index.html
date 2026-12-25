@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101117" />
+  <title>AINCRAD // SKYWARD OATH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skyward Oath home"><span class="brand-mark">✦</span><span class="brand-name">SKYWARD <b>OATH</b><small>AN AINCRAD CHRONICLE</small></span></a>
+      <div class="top-meta"><span class="server-dot"></span> <span>FLOOR <b id="top-floor">01</b></span><i></i><span id="weather">CLEAR · 18°C</span></div>
+      <div class="player-chip"><span class="player-avatar">Y</span><span><b>YUI-07</b><small>FRONTIER GUILD</small></span><span class="online-dot"></span></div>
+    </header>
+    <div class="app-layout">
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="expedition"><span class="nav-icon">◈</span><span>Expedition</span><em>01</em></button>
+        <button class="nav-item" data-view="companions"><span class="nav-icon">♙</span><span>Companions</span><em id="companion-count">03</em></button>
+        <button class="nav-item" data-view="skills"><span class="nav-icon">⌘</span><span>Skill tree</span></button>
+        <div class="nav-spacer"></div>
+        <div class="nav-floor"><span class="nav-floor-icon">⬆</span><span><b>100</b><small>FLOORS TO FREEDOM</small></span></div>
+        <button class="nav-item settings-button" id="reset-button"><span class="nav-icon">⟳</span><span>New game</span></button>
+      </nav>
+      <main class="main-content">
+        <section class="view active" id="expedition-view">
+          <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE FLOATING CASTLE</div><h1>Expedition <span class="heading-floor">/ FLOOR <b id="heading-floor">01</b></span></h1><p class="subtitle">Every ascent is earned. Choose your steel wisely.</p></div><div class="currency"><span class="coin-icon">◈</span><span><b id="gold-count">120</b><small>COL</small></span><button class="plus-button" title="Col earned through expeditions">+</button></div></div>
+          <div class="expedition-layout">
+            <div class="left-column">
+              <div class="floor-card">
+                <div class="floor-card-top"><div><span class="chapter-label">CURRENT FRONTIER</span><h2 id="floor-name">Floor 01 <span>— Beginning Plains</span></h2></div><div class="tier-tag" id="tier-tag">TIER I <span>•</span> SAFE ZONE</div></div>
+                <div class="progress-line"><div class="progress-fill" id="floor-progress"></div><span id="floor-progress-label">01 / 100</span></div>
+                <div class="floor-scene" id="floor-scene">
+                  <div class="scene-sun"></div><div class="scene-cloud cloud-a"></div><div class="scene-cloud cloud-b"></div><div class="scene-mountain mountain-back"></div><div class="scene-mountain mountain-mid"></div><div class="scene-cliff"></div>
+                  <div class="scene-ruin ruin-a"></div><div class="scene-ruin ruin-b"></div><div class="scene-path"></div>
+                  <div class="scene-hero"><span>⚔</span></div><div class="scene-crystal">✦</div>
+                  <div class="scene-caption"><span class="scene-location">FIELD ZONE · 1-1</span><span class="weather-note">WEATHER: CLEAR</span></div>
+                  <div class="scene-coordinate">34° 12′ N<br>18° 05′ E</div>
+                </div>
+                <div class="floor-card-bottom"><div class="objective"><span class="objective-icon">◎</span><span><b id="objective-title">Clear the field</b><small id="objective-copy">A wandering boar blocks the path ahead.</small></span></div><div class="recommended"><small>RECOMMENDED</small><b id="recommended-level">LV. 1–3</b></div></div>
+              </div>
+              <div class="battle-panel" id="battle-panel">
+                <div class="panel-title"><div><span class="chapter-label">TACTICAL ENCOUNTER</span><h2 id="battle-title">The road awaits</h2></div><span class="combat-state" id="combat-state"><i></i> STANDING BY</span></div>
+                <div class="combat-stage" id="combat-stage">
+                  <div class="stage-grid"></div><div class="stage-vignette"></div>
+                  <div class="stage-badge" id="stage-badge">FIELD ZONE · FLOOR 01</div>
+                  <div class="combat-enemy" id="combat-enemy"><div class="enemy-shadow"></div><div class="enemy-sprite">🐗</div><div class="enemy-status"><b id="enemy-name">WILD BOAR</b><span id="enemy-intent">⚔ &nbsp;WINDING UP</span><div class="health-track"><i id="enemy-health-fill"></i></div><small><span id="enemy-hp">—</span> / <span id="enemy-max-hp">—</span> HP</small></div></div>
+                  <div class="combat-party" id="combat-party"></div>
+                  <div class="turn-marker" id="turn-marker">YOUR TURN <span>01</span></div>
+                  <div class="combat-overlay" id="combat-overlay"><div class="overlay-icon">⚔</div><b id="overlay-title">Ready when you are</b><span id="overlay-copy">Your party is assembled. Begin the expedition.</span></div>
+                </div>
+                <div class="battle-controls" id="battle-controls">
+                  <div class="action-select"><label>ACTIVE COMPANION</label><div class="active-select" id="active-select"></div></div>
+                  <div class="action-select"><label>CHOOSE AN ACTION</label><div class="action-buttons" id="action-buttons"></div></div>
+                  <button class="execute-button" id="execute-button"><span>BEGIN EXPEDITION</span><b>↗</b></button>
+                </div>
+                <div class="battle-feed"><span class="feed-icon">⌁</span><div><b>FIELD NOTES</b><span id="battle-log">“The first step is always the bravest one.” — Kirito</span></div><span class="log-count" id="log-count">01</span></div>
+              </div>
+            </div>
+            <aside class="right-column">
+              <div class="party-panel"><div class="panel-title compact"><div><span class="chapter-label">YOUR FORMATION</span><h2>Battle party <span id="party-slots">03 / 03</span></h2></div><button class="text-link" data-open="companions">MANAGE ↗</button></div><div id="party-list" class="party-list"></div><div class="party-synergy"><span class="synergy-icon">✧</span><div><b id="synergy-title">DUAL FRONTLINE</b><small id="synergy-copy">Two blade users · +5% combo damage</small></div><span class="synergy-check">✓</span></div></div>
+              <div class="ascent-panel"><div class="ascent-top"><div><span class="chapter-label">THE ASCENT</span><h3>100 floors.<br><i>One way out.</i></h3></div><span class="ascent-glyph">塔</span></div><div class="ascent-track"><div class="ascent-done" id="ascent-done"></div><span class="ascent-dot current" id="ascent-dot"></span></div><div class="ascent-labels"><span>FLOOR 01</span><b id="ascent-progress">1% COMPLETE</b><span>100</span></div><div class="milestone"><span class="milestone-icon">♜</span><span><b id="milestone-title">BOSS GATE · FLOOR 05</b><small id="milestone-copy">Defeat the floor guardian to ascend.</small></span><span class="milestone-arrow">›</span></div></div>
+              <div class="dispatch-card"><span class="dispatch-icon">✉</span><div><b>GUILD DISPATCH</b><small>Fresh reports from the front line.</small></div><span class="dispatch-new">NEW</span></div>
+            </aside>
+          </div>
+        </section>
+        <section class="view" id="companions-view"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE PEOPLE WHO KEEP YOU HUMAN</div><h1>Companions <span class="heading-floor">/ <b id="roster-count">03</b> RECRUITED</span></h1><p class="subtitle">Build a balanced formation. Bonds are forged one battle at a time.</p></div><div class="currency"><span class="coin-icon">◈</span><span><b id="gold-count-roster">120</b><small>COL</small></span></div></div><div id="roster-grid" class="roster-grid"></div></section>
+        <section class="view" id="skills-view"><div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MASTER YOUR OWN PATH</div><h1>Skill tree <span class="heading-floor">/ CHARACTER PROGRESSION</span></h1><p class="subtitle">Spend skill points to unlock techniques, passives, and the next evolution.</p></div><div class="skill-points"><span>✦</span><b id="skill-points">0</b><small>SKILL POINTS</small></div></div><div class="skill-layout"><div class="skill-hero-list" id="skill-hero-list"></div><div class="skill-tree-panel" id="skill-tree-panel"></div></div></section>
+        <footer class="footer"><span>SAO // AINCRAD FRONTIER ARCHIVE</span><span>PROGRESS SAVES AUTOMATICALLY <i>●</i></span><span>BUILD 1.0.07</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop" id="modal-backdrop"><div class="modal-card" id="modal-card"></div></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
